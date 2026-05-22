@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #ffffff;
+  --color-foreground: #000000;
+  --color-muted: #f3f4f6;
+  --color-muted-foreground: #6b7280;
+  --color-border: #e5e7eb;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --border: 214.3 31.8% 91.4%;
+  }
+
+  .dark {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --muted: 210 40% 15%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --border: 214.3 31.8% 15%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-gray-200 dark:border-gray-800;
+  }
+  body {
+    @apply bg-white text-black dark:bg-black dark:text-white antialiased font-sans selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black;
+  }
+}
+
+/* Utilities for premium feel */
+.premium-border {
+  @apply border border-gray-200 dark:border-gray-800;
+}
+
+.premium-shadow {
+  @apply shadow-[0_1px_3px_rgba(0,0,0,0.05)] dark:shadow-[0_1px_3px_rgba(255,255,255,0.02)];
+}
